@@ -1,0 +1,4 @@
+target/
+packages/gallery-components/target/
+*.bmp
+.DS_Store
