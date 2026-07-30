@@ -1,4 +1,0 @@
-[submodule "vendor/CangHui"]
-	path = vendor/CangHui
-	url = https://github.com/Celading/CangHui.git
-	branch = preview/0.9.2

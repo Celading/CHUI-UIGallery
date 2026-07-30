@@ -3,6 +3,21 @@ set -euo pipefail
 
 PROJECT_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUTPUT_DIR="${1:-${TMPDIR:-/tmp}/chui-ui-gallery}"
+REQUESTED_CUIC="${CUIC_BIN:-cuic}"
+if [[ "${REQUESTED_CUIC}" == */* ]]; then
+    CUIC="${REQUESTED_CUIC}"
+else
+    CUIC="$(command -v "${REQUESTED_CUIC}" || true)"
+fi
+
+if [[ -z "${CUIC}" && -n "${HOME:-}" && -x "${HOME}/.cjpm/bin/cuic" ]]; then
+    CUIC="${HOME}/.cjpm/bin/cuic"
+fi
+
+if [[ -z "${CUIC}" || ! -x "${CUIC}" ]]; then
+    printf '%s\n' 'cuic is required; install it from the pinned CangHui release described in README.md.' >&2
+    exit 1
+fi
 
 mkdir -p "${OUTPUT_DIR}"
 
@@ -13,13 +28,11 @@ capture() {
     local motion="$4"
     local output="$5"
 
-    cd "${PROJECT_ROOT}"
-    cjpm run -- \
+    "${CUIC}" prnt macos "${PROJECT_ROOT}" --output "${OUTPUT_DIR}/${output}" -- \
         --preview "${preview}" \
         --section "${section}" \
         --theme "${theme}" \
-        --motion "${motion}" \
-        --snapshot "${OUTPUT_DIR}/${output}"
+        --motion "${motion}"
 
     if [[ ! -s "${OUTPUT_DIR}/${output}" ]]; then
         printf 'Gallery capture did not produce %s\n' "${OUTPUT_DIR}/${output}" >&2
@@ -27,8 +40,9 @@ capture() {
     fi
 }
 
-capture desktop navigation light full navigation-desktop.bmp
-capture desktop selection light full selection-desktop.bmp
-capture harmony navigation dark standard navigation-compact.bmp
+capture desktop data light full data-desktop.bmp
+capture desktop layout light full layout-desktop.bmp
+capture desktop feedback dark standard feedback-desktop.bmp
+capture harmony inputs dark standard inputs-compact.bmp
 
 printf 'Gallery snapshots written to %s\n' "${OUTPUT_DIR}"

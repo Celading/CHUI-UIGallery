@@ -1,9 +1,9 @@
 [package]
-cjc-version = "1.0.5"
-name = "cangjiegui_gallery_components"
-version = "0.2.0"
+cjc-version = "1.1.3"
+name = "canghui_gallery_components"
+version = "0.3.0"
 output-type = "static"
-description = "Reference platform-neutral component package for CangHUI."
+description = "Reference platform-neutral component package for CangHui."
 
 [dependencies]
-cui = { path = "../../vendor/CangHui" }
+cui = { git = "https://github.com/Celading/CangHui.git", commitId = "b6b52bb0b0300ee984e9cd405caab0f7275654cd" }

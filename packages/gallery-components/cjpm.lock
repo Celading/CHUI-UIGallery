@@ -1,3 +1,4 @@
 version = 0
 
 [requires]
+  cui = {git = "https://github.com/Celading/CangHui.git", commitId = "b6b52bb0b0300ee984e9cd405caab0f7275654cd"}
