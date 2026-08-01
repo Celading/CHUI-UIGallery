@@ -40,9 +40,13 @@ capture() {
     fi
 }
 
-capture desktop data light full data-desktop.bmp
-capture desktop layout light full layout-desktop.bmp
-capture desktop feedback dark standard feedback-desktop.bmp
-capture harmony inputs dark standard inputs-compact.bmp
+capture desktop actions light full actions-desktop.png
+capture harmony inputs dark standard inputs-compact.png
+capture tablet navigation light standard navigation-tablet.png
+capture desktop data light basic data-desktop.png
+capture desktop layout light full layout-desktop.png
+capture desktop feedback dark standard feedback-desktop.png
+capture tablet date-media light basic date-media-tablet.png
+capture desktop symbols dark full symbols-desktop.png
 
 printf 'Gallery snapshots written to %s\n' "${OUTPUT_DIR}"
