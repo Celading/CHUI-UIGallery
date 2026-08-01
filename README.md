@@ -69,7 +69,7 @@ framework:
 ```bash
 brew install sdl3 sdl3_ttf
 
-CANGHUI_CUIC_REF=cada812107dad1782e357357f578f4339012143a
+CANGHUI_CUIC_REF=f86c937c025b8f88db46d192a0b10f99c47e5f1f
 curl -fsSL "https://raw.githubusercontent.com/Celading/CangHui/${CANGHUI_CUIC_REF}/scripts/install-cuic.sh" | \
   bash -s -- --ref "${CANGHUI_CUIC_REF}"
 export PATH="$HOME/.cjpm/bin:$PATH"
@@ -85,10 +85,10 @@ cd CHUI-UIGallery
 cuic run
 ```
 
-`bootstrap-macos.sh` runs the grouped doctor and builds the application. The
-first build resolves the locked CangHui dependency into the CJPM user cache;
-later commands reuse that source instead of copying the framework into this
-repository.
+`bootstrap-macos.sh` builds the application, then runs the grouped doctor
+against the resolved dependency. The first build places the locked CangHui
+source in the CJPM user cache; later commands reuse that source instead of
+copying the framework into this repository.
 
 ### Open A Specific View
 

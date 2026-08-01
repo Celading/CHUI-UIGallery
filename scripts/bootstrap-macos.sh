@@ -18,5 +18,5 @@ if [[ -z "${CUIC}" || ! -x "${CUIC}" ]]; then
     exit 1
 fi
 
-"${CUIC}" doctor macos --project "${PROJECT_ROOT}" --verbose
 "${CUIC}" build macos "${PROJECT_ROOT}"
+"${CUIC}" doctor macos --project "${PROJECT_ROOT}" --verbose
