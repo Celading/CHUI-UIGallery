@@ -69,7 +69,7 @@ framework:
 ```bash
 brew install sdl3 sdl3_ttf
 
-CANGHUI_CUIC_REF=006f92a6cd0ec98d2eda8988df081a68f561adb0
+CANGHUI_CUIC_REF=cada812107dad1782e357357f578f4339012143a
 curl -fsSL "https://raw.githubusercontent.com/Celading/CangHui/${CANGHUI_CUIC_REF}/scripts/install-cuic.sh" | \
   bash -s -- --ref "${CANGHUI_CUIC_REF}"
 export PATH="$HOME/.cjpm/bin:$PATH"

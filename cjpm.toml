@@ -6,5 +6,5 @@ output-type = "executable"
 description = "Interactive built-in component and motion gallery for CangHui."
 
 [dependencies]
-cui = { git = "https://github.com/Celading/CangHui.git", commitId = "b6b52bb0b0300ee984e9cd405caab0f7275654cd" }
+cui = { git = "https://github.com/Celading/CangHui.git", commitId = "cada812107dad1782e357357f578f4339012143a" }
 canghui_gallery_components = { path = "packages/gallery-components" }
