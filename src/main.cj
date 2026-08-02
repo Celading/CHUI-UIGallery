@@ -1,10 +1,10 @@
-package cangjiegui_component_gallery
+package canghui_component_gallery
 
 import std.env.getCommandLine
 import std.convert.*
 import cui.*
 import cui.kmode.macros.*
-import cangjiegui_gallery_components.*
+import canghui_gallery_components.*
 
 @KModeLink["gallery.api.version"]
 func galleryApiVersion(_: String): String {
@@ -20,8 +20,86 @@ func galleryViewportClass(value: String): String {
     }
 }
 
+@KModeLink["gallery.catalogue.inventory"]
+func galleryCatalogue(_: String): String {
+    galleryCatalogueInventory()
+}
+
+@KModeLink["gallery.catalogue.count"]
+func galleryCatalogueCount(_: String): String {
+    galleryComponentCount().toString()
+}
+
+@CuiProbe["gallery.primary-button"]
+func galleryPrimaryButtonProbe(script: String): String {
+    let clicks = State<Int64>(0)
+    ComponentProbe("gallery.primary-button", width: 320.0, height: 120.0).run(script) {
+        ProbeNode("gallery-root", widgetType: "VStack",
+            properties: [ProbeProperty("role", "fixture")]) {
+            VStack(padding: LengthInsets(16.vp)) {
+                Button("Run probe", probedAction("primary-button.click", { => clicks.value += 1 }),
+                    role: ButtonRole.Primary)
+                    .key("primary-button")
+                    .probe(
+                        "primary-button",
+                        "Button",
+                        [ProbeProperty("label", "Run probe")],
+                        { => [
+                            ProbeProperty("clicks", clicks.value.toString()),
+                            ProbeProperty("disabled", "false"),
+                            ProbeProperty("selected", (clicks.value > 0).toString())
+                        ] }
+                    )
+            }
+        }
+    }
+}
+
+@CuiProbe["gallery.checkbox"]
+func galleryCheckboxProbe(script: String): String {
+    let checked = State<Bool>(false)
+    ComponentProbe("gallery.checkbox", width: 320.0, height: 120.0).run(script) {
+        ProbeNode("gallery-root", widgetType: "VStack",
+            properties: [ProbeProperty("role", "fixture")]) {
+            VStack(padding: LengthInsets(16.vp)) {
+                Checkbox("Enable checks", checked)
+                    .key("gallery-checkbox")
+                    .probe(
+                        "gallery-checkbox",
+                        "Checkbox",
+                        [ProbeProperty("label", "Enable checks")],
+                        { => [ProbeProperty("checked", checked.value.toString())] }
+                    )
+            }
+        }
+    }
+}
+
+@CuiProbe["gallery.step-indicator"]
+func galleryStepIndicatorProbe(script: String): String {
+    let step = State<Int64>(0)
+    ComponentProbe("gallery.step-indicator", width: 420.0, height: 180.0).run(script) {
+        ProbeNode("gallery-root", widgetType: "VStack",
+            properties: [ProbeProperty("role", "fixture")]) {
+            VStack(padding: LengthInsets(16.vp)) {
+                StepIndicator(["Draft", "Build", "Verify"], step.value,
+                    onSelect: {index => step.value = index}, key: "gallery-step-probe")
+                Button("Next", probedAction("step.next", {=> step.value = min(2, step.value + 1)}),
+                    role: ButtonRole.Primary)
+                    .key("gallery-step-next")
+                    .probe(
+                        "gallery-step-next",
+                        "Button",
+                        [ProbeProperty("label", "Next")],
+                        { => [ProbeProperty("step", step.value.toString())] }
+                    )
+            }.spacing(12.vp)
+        }
+    }
+}
+
 private func previewLabels(): Array<String> {
-    ["Android", "Harmony", "Tablet", "Desktop", "iOS layout"]
+    ["Android", "HarmonyOS", "Tablet", "Desktop", "iOS layout"]
 }
 
 private func previewHeight(viewport: ViewportSpec): Float32 {
@@ -105,12 +183,7 @@ private func initialGallerySection(): Int64 {
     var i = 0
     while (i < args.size - 1) {
         if (args[i] == "--section") {
-            return match (args[i + 1]) {
-                case "selection" => 1
-                case "navigation" => 2
-                case "feedback" => 3
-                case _ => 0
-            }
+            return gallerySectionIndex(args[i + 1])
         }
         i += 1
     }
@@ -144,7 +217,7 @@ main(): Int64 {
     let galleryState = GallerySurfaceState()
     galleryState.selectedSection.value = initialGallerySection()
     let app = DesktopApp(
-        WindowSpec("CangjieGUI Component Gallery", 1500, 980, scale: 1.0),
+        WindowSpec("CangHui Component Gallery", 1500, 980, scale: 1.0),
         theme: galleryTheme(darkMode.value, motionIndex.value)
     )
     match (transitionTarget) {
@@ -185,7 +258,7 @@ main(): Int64 {
                         app.transitionTheme(galleryTheme(darkMode.value, motionIndex.value))
                     }.key("gallery-theme-toggle")
                 }
-                Label("CUI API ${componentApiVersion()}", muted: true)
+                Label("CUI API ${componentApiVersion()} / ${galleryComponentCount()} specimens", muted: true)
             }.hug()
             SegmentedControl(previewLabels(), selectedPreview, key: "preview-target")
             Divider()

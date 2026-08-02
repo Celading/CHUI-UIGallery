@@ -1,0 +1,11 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Celading/CangHui/b6b52bb0b0300ee984e9cd405caab0f7275654cd/contracts/canghui-component-package-v0.schema.json",
+  "id": "canghui.gallery.common",
+  "displayName": "CangHui Gallery Common Components",
+  "version": "0.3.0",
+  "minimumCuiVersion": "0.9.2",
+  "platforms": ["common"],
+  "requiredCapabilities": [],
+  "assets": [],
+  "nativeArtifacts": []
+}
