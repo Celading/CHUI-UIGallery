@@ -9,7 +9,8 @@ framework.
 CHUI UI Gallery is both a visual reference and a real external consumer. It
 depends on a pinned public CangHui Git commit, keeps no framework checkout in
 the project tree, and exercises the same package-manager flow intended for
-ordinary applications.
+ordinary applications. The Gallery is MIT-licensed; its CangHui dependency is
+licensed under Apache License 2.0.
 
 ## At A Glance
 
@@ -69,7 +70,7 @@ framework:
 ```bash
 brew install sdl3 sdl3_ttf
 
-CANGHUI_CUIC_REF=f86c937c025b8f88db46d192a0b10f99c47e5f1f
+CANGHUI_CUIC_REF=9ba367e1da651a0d4e242ccfd34b65764853ee18
 curl -fsSL "https://raw.githubusercontent.com/Celading/CangHui/${CANGHUI_CUIC_REF}/scripts/install-cuic.sh" | \
   bash -s -- --ref "${CANGHUI_CUIC_REF}"
 export PATH="$HOME/.cjpm/bin:$PATH"
@@ -182,4 +183,10 @@ acceptance also belongs to their own host validation.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+CHUI UI Gallery and its original source are released under the
+[MIT License](LICENSE).
+
+The project depends on [CangHui](https://github.com/Celading/CangHui), which is
+licensed under [Apache License 2.0](https://github.com/Celading/CangHui/blob/9ba367e1da651a0d4e242ccfd34b65764853ee18/LICENSE).
+See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) when redistributing the
+Gallery or binaries built from it.
